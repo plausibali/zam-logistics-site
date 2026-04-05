@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Zam Logistics Design System
+   Industrial, authoritative, enterprise-grade
+   Steel blues, neutral greys, muted tones
+*/
+
+@layer base {
+  :root {
+    /* Core palette - Industrial steel theme */
+    --background: 40 10% 96%;
+    --foreground: 0 0% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 11%;
+
+    /* Steel blue - authoritative, industrial */
+    --primary: 213 52% 24%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Warm grey - professional, grounded */
+    --secondary: 40 10% 92%;
+    --secondary-foreground: 0 0% 11%;
+
+    /* Muted steel */
+    --muted: 210 14% 89%;
+    --muted-foreground: 210 10% 40%;
+
+    /* Accent amber - decisive, operational */
+    --accent: 40 65% 52%;
+    --accent-foreground: 0 0% 11%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 210 14% 83%;
+    --input: 210 14% 83%;
+    --ring: 213 52% 24%;
+
+    --radius: 0.25rem;
+
+    /* Custom tokens */
+    --steel: 213 52% 24%;
+    --steel-light: 210 30% 35%;
+    --charcoal: 0 0% 11%;
+    --warm-white: 40 10% 96%;
+    --warm-grey: 40 10% 92%;
+    --slate: 210 10% 40%;
+    --amber: 40 65% 52%;
+    --amber-dark: 38 70% 42%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 40 10% 96%;
+
+    --card: 0 0% 11%;
+    --card-foreground: 40 10% 96%;
+
+    --popover: 0 0% 11%;
+    --popover-foreground: 40 10% 96%;
+
+    --primary: 210 40% 60%;
+    --primary-foreground: 0 0% 8%;
+
+    --secondary: 210 14% 18%;
+    --secondary-foreground: 40 10% 96%;
+
+    --muted: 210 14% 18%;
+    --muted-foreground: 210 10% 60%;
+
+    --accent: 40 65% 52%;
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 10% 96%;
+
+    --border: 210 14% 22%;
+    --input: 210 14% 22%;
+    --ring: 210 40% 60%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-foreground;
+  }
+}
+
+@layer components {
+  /* Section styling */
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 lg:py-24;
+  }
+
+  /* Hero specific */
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--steel) / 0.95) 0%,
+      hsl(var(--steel-light) / 0.9) 100%
+    );
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to right,
+      hsl(var(--charcoal) / 0.85) 0%,
+      hsl(var(--charcoal) / 0.6) 50%,
+      hsl(var(--charcoal) / 0.4) 100%
+    );
+  }
+
+  /* Typography hierarchy */
+  .text-section-title {
+    @apply text-3xl lg:text-4xl font-semibold tracking-tight text-foreground;
+  }
+
+  .text-section-subtitle {
+    @apply text-lg text-muted-foreground leading-relaxed;
+  }
+
+  /* Metric display */
+  .metric-value {
+    @apply text-4xl lg:text-5xl font-bold text-primary tracking-tight;
+  }
+
+  .metric-label {
+    @apply text-sm text-muted-foreground uppercase tracking-wider mt-2;
+  }
+
+  /* Card styling */
+  .service-card {
+    @apply bg-card border border-border p-8 transition-colors duration-200;
+  }
+
+  .service-card:hover {
+    @apply border-primary/30 bg-secondary/50;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-8 py-4 font-medium tracking-wide transition-colors duration-200;
+  }
+
+  .btn-primary:hover {
+    @apply bg-steel-light;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground px-8 py-4 font-medium tracking-wide transition-colors duration-200;
+  }
+
+  .btn-accent:hover {
+    @apply bg-amber-dark;
+  }
+
+  /* Form styling */
+  .form-input {
+    @apply w-full border border-border bg-card px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors;
+  }
+
+  /* Location marker */
+  .location-dot {
+    @apply w-3 h-3 rounded-full bg-accent shadow-lg;
+  }
+}
